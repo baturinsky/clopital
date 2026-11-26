@@ -20,6 +20,8 @@ export class Agent extends MarketAgent {
   kind!: string
   race!: Race
   cell!: Cell
+  /** Transfers to/from a herd or a cell (narrower than the lib's MarketAgent) */
+  transfers: RecipeX[] = []
   dest?: Cell
   steps = 0
   anim?: MovementAnimation

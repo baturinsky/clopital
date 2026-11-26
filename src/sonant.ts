@@ -48,7 +48,7 @@ export let
     }
   },
 
-  audio_play = (buffer, volume = 1, loop = 0, pan = 0) => {
+  audio_play = (buffer: AudioBuffer, volume = 1, loop = false, pan = 0) => {
     let gain = audio_ctx.createGain(),
       source = audio_ctx.createBufferSource(),
       panner = audio_ctx.createStereoPanner();
@@ -62,7 +62,7 @@ export let
     source.start();
   },
 
-  audio_get_ctx_buffer = (buf_l, buf_r) => {
+  audio_get_ctx_buffer = (buf_l: Float32Array, buf_r: Float32Array) => {
     let buffer = audio_ctx.createBuffer(2, buf_l.length, AUDIO_SAMPLERATE);
     buffer.getChannelData(0).set(buf_l);
     buffer.getChannelData(1).set(buf_r);
@@ -70,15 +70,18 @@ export let
   },
 
   audio_generate_sound = (
-    row_len, note, buf_l, buf_r, write_pos,
+    row_len: number, note: number, buf_l: Float32Array, buf_r: Float32Array, write_pos: number,
 
-    // Instrument properties
-    osc1_oct, osc1_det, osc1_detune, osc1_xenv, osc1_vol, osc1_waveform,
-    osc2_oct, osc2_det, osc2_detune, osc2_xenv, osc2_vol, osc2_waveform,
-    noise_fader, attack, sustain, release, master,
-    fx_filter, fx_freq, fx_resonance, fx_delay_time, fx_delay_amt, fx_pan_freq_p, fx_pan_amt,
-    lfo_osc1_freq, lfo_fx_freq, lfo_freq_p, lfo_amt, lfo_waveform
+    // Instrument properties (a flat per-instrument parameter list)
+    ...inst: number[]
   ) => {
+    let [
+      osc1_oct, osc1_det, osc1_detune, osc1_xenv, osc1_vol, osc1_waveform,
+      osc2_oct, osc2_det, osc2_detune, osc2_xenv, osc2_vol, osc2_waveform,
+      noise_fader, attack, sustain, release, master,
+      fx_filter, fx_freq, fx_resonance, fx_delay_time, fx_delay_amt, fx_pan_freq_p, fx_pan_amt,
+      lfo_osc1_freq, lfo_fx_freq, lfo_freq_p, lfo_amt, lfo_waveform
+    ] = inst;
     let osc_lfo_offset = lfo_waveform * AUDIO_TAB_SIZE,
       osc1_offset = osc1_waveform * AUDIO_TAB_SIZE,
       osc2_offset = osc2_waveform * AUDIO_TAB_SIZE,
@@ -170,7 +173,7 @@ export let
     }
   },
 
-  audio_create_song = (row_len, pattern_len, song_len, tracks) => {
+  audio_create_song = (row_len: number, pattern_len: number, song_len: number, tracks: any) => {
     let num_samples = AUDIO_SAMPLERATE * song_len,
       mix_buf_l = new Float32Array(num_samples),
       mix_buf_r = new Float32Array(num_samples);
@@ -201,7 +204,7 @@ export let
     return audio_get_ctx_buffer(mix_buf_l, mix_buf_r);
   },
 
-  audio_create_sound = (note, instrument, row_len = 5605) => {
+  audio_create_sound = (note: number, instrument: any, row_len = 5605) => {
     let delay_shift = (instrument[20/*fx_delay_time*/] * row_len) >> 1,
       delay_amount = instrument[21/*fx_delay_amt*/] / 255,
       num_samples =
@@ -216,7 +219,7 @@ export let
     return audio_get_ctx_buffer(buf_l, buf_r);
   },
 
-  audio_apply_delay = (shift, amount, buf_l, buf_r) => {
+  audio_apply_delay = (shift: number, amount: number, buf_l: Float32Array, buf_r: Float32Array) => {
     for (let i = 0; i < buf_l.length - shift; i++) {
       buf_l[i + shift] += buf_r[i] * amount;
       buf_r[i + shift] += buf_l[i] * amount;

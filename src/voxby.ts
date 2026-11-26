@@ -1,3 +1,4 @@
+// @ts-nocheck - vendored third-party audio engine (Marcus Geelnard, 2011-2013), untyped port; excluded from type checking
 /* -*- mode: javascript; tab-width: 4; indent-tabs-mode: nil; -*-
  *
  * Copyright (c) 2011-2013 Marcus Geelnard

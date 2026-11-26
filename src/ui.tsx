@@ -309,7 +309,7 @@ export const ARROW = 65, Tip = 0, Info = 1, Mid = 2,
          ></input> Land:
         <input type="range" id="LAND" value={state.land} 
         onInput={e=>update({land:Number(e.currentTarget.value)})}
-        min={1} max={7} /> <button id="New">New game</button>
+        min={1} max={7} /> <button onClick={() => buttonEffect.New()}>New game</button>
       </>,
       <>
         <h4>Saves</h4>

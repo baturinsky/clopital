@@ -129,7 +129,7 @@ export const pl_synth_init = (ctx:AudioContext) => {
 		return data;
 	},
 
-	instrumentLen = (instrument:number[], row_len:number) => {
+	instrumentLen = (instrument:ArrayLike<number>, row_len:number) => {
 		let 
 			delay_shift = (instrument[20/*fx_delay_time*/] * row_len) >> 1,
 			delay_amount = instrument[21/*fx_delay_amt*/] / 255,
